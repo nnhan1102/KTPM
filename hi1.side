@@ -1,0 +1,162 @@
+{
+  "id": "7c6ea86e-6555-4206-928e-ec62470440fe",
+  "version": "2.0",
+  "name": "hi1",
+  "url": "https://www.practiceqaautomation.com/apps/lms",
+  "tests": [{
+    "id": "ac4d4fbf-a402-4383-8769-eaead552ba23",
+    "name": "testsignin",
+    "commands": [{
+      "id": "37018168-902a-4932-9331-83e6308fb155",
+      "comment": "",
+      "command": "open",
+      "target": "https://www.practiceqaautomation.com/apps/lms",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1015824a-a4ab-4cbe-8a1f-7c9175c5ea42",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1522x812",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1ae5c71d-78c7-486e-8e60-b1fcd9c836bf",
+      "comment": "",
+      "command": "click",
+      "target": "css=.rounded-lg:nth-child(2)",
+      "targets": [
+        ["css=.rounded-lg:nth-child(2)", "css:finder"],
+        ["xpath=(//button[@type='button'])[12]", "xpath:attributes"],
+        ["xpath=//div[2]/div/button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Sign up')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "3c5e383d-964b-4ea6-b827-af0b5b769d36",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.rounded-lg:nth-child(2)",
+      "targets": [
+        ["css=.rounded-lg:nth-child(2)", "css:finder"],
+        ["xpath=(//button[@type='button'])[12]", "xpath:attributes"],
+        ["xpath=//div[2]/div/button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Sign up')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8a175718-4039-4f70-abe9-4057fbcafbd8",
+      "comment": "",
+      "command": "click",
+      "target": "id=signup-name",
+      "targets": [
+        ["id=signup-name", "id"],
+        ["name=signup-name", "name"],
+        ["css=#signup-name", "css:finder"],
+        ["xpath=//input[@id='signup-name']", "xpath:attributes"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "db02f9c8-5047-4743-ac60-bb03ac088bce",
+      "comment": "",
+      "command": "executeScript",
+      "target": "document.querySelector('#signup-name').value = 'Nguyen Van A'; document.querySelector('#signup-name').dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#signup-name').dispatchEvent(new Event('change', { bubbles: true }));",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "545a98e1-1a32-4e38-9342-c62a1651c2ad",
+      "comment": "",
+      "command": "click",
+      "target": "id=signup-email",
+      "targets": [
+        ["id=signup-email", "id"],
+        ["name=signup-email", "name"],
+        ["css=#signup-email", "css:finder"],
+        ["xpath=//input[@id='signup-email']", "xpath:attributes"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4c2c4cbc-ca02-4b40-bbd6-a85b28f7be1e",
+      "comment": "",
+      "command": "executeScript",
+      "target": "document.querySelector('[name=\"signup-email\"]').value = 'test01@gmail.com'; document.querySelector('[name=\"signup-email\"]').dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('[name=\"signup-email\"]').dispatchEvent(new Event('change', { bubbles: true }));",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "016d6e35-9b43-443a-8b7c-862b9a7a55dd",
+      "comment": "",
+      "command": "click",
+      "target": "id=signup-password",
+      "targets": [
+        ["id=signup-password", "id"],
+        ["name=signup-password", "name"],
+        ["css=#signup-password", "css:finder"],
+        ["xpath=//input[@id='signup-password']", "xpath:attributes"],
+        ["xpath=//div[3]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4ee0e22b-1148-4ec4-853a-7bfdfac2d47e",
+      "comment": "",
+      "command": "executeScript",
+      "target": "document.querySelector('#signup-password').value = 'Test123456'; document.querySelector('#signup-password').dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#signup-password').dispatchEvent(new Event('change', { bubbles: true }));",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "0835c8fa-a00a-4a44-8cc9-86fc354600ce",
+      "comment": "",
+      "command": "click",
+      "target": "id=signup-confirm",
+      "targets": [
+        ["id=signup-confirm", "id"],
+        ["name=signup-confirm", "name"],
+        ["css=#signup-confirm", "css:finder"],
+        ["xpath=//input[@id='signup-confirm']", "xpath:attributes"],
+        ["xpath=//div[4]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6ded2add-42be-4a49-9e39-bd94a10bdaa7",
+      "comment": "",
+      "command": "executeScript",
+      "target": "document.querySelector('#signup-confirm').value = 'Test123456'; document.querySelector('#signup-confirm').dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#signup-confirm').dispatchEvent(new Event('change', { bubbles: true }));",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c4d757ef-1e67-4ff3-8cfd-4cd60c450c16",
+      "comment": "",
+      "command": "click",
+      "target": "css=.items-start",
+      "targets": [
+        ["css=.items-start", "css:finder"],
+        ["xpath=//form/label", "xpath:position"],
+        ["xpath=//label[contains(.,'I agree to the terms of use')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "92692b7d-062b-49b3-865c-52dd8e9004e5",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn",
+      "targets": [
+        ["css=.btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create account')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "24f447b1-b4fc-4095-8abf-9f689b1a1aa6",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["ac4d4fbf-a402-4383-8769-eaead552ba23"]
+  }],
+  "urls": ["https://www.practiceqaautomation.com/apps/lms"],
+  "plugins": []
+}
