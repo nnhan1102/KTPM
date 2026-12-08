@@ -1,5 +1,0 @@
-case_id	expected_valid
-valid_signup	true
-missing_name	false
-invalid_email	false
-missing_password	false

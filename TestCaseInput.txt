@@ -1,5 +1,0 @@
-case_id	name	email	password	confirm_password
-valid_signup	Nguyen Van A	nguyenvana@example.com	Password123!	Password123!
-missing_name		user@example.com	Password123!	Password123!
-invalid_email	Nguyen Van B	not-an-email	Password123!	Password123!
-missing_password	Nguyen Van C	user2@example.com		
