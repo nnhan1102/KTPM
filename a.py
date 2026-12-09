@@ -56,6 +56,18 @@ CASE_TEST_TYPES = {
     "SI-018": "OBSERVE",
     "SI-019": "OBSERVE",
     "SI-020": "OBSERVE",
+    "SI-023": "OBSERVE",
+    "SI-024": "OBSERVE",
+    "SI-025": "OBSERVE",
+    "SI-026": "OBSERVE",
+    "SI-027": "OBSERVE",
+    "SI-028": "OBSERVE",
+    "SI-029": "OBSERVE",
+    "SI-030": "OBSERVE",
+    "SI-031": "OBSERVE",
+    "SI-032": "OBSERVE",
+    "SI-033": "OBSERVE",
+    "SI-034": "OBSERVE",
 }
 EXPECTED_STATUSES = {
     "CREATE_ACCOUNT": "SUCCESS",
