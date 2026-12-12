@@ -48,6 +48,9 @@ RESULT_COLUMNS = (
 )
 CASE_TEST_TYPES = {
     "SI-001": "CREATE_ACCOUNT",
+    "SI-035": "CREATE_ACCOUNT",
+    "SI-037": "CREATE_ACCOUNT",
+    "SI-042": "DOUBLE_SUBMIT",
     "SI-007": "PASSWORD_STRENGTH",
     "SI-008": "PASSWORD_STRENGTH",
     "SI-009": "PASSWORD_STRENGTH",
@@ -71,6 +74,7 @@ CASE_TEST_TYPES = {
 }
 EXPECTED_STATUSES = {
     "CREATE_ACCOUNT": "SUCCESS",
+    "DOUBLE_SUBMIT": "ONE_ACCOUNT",
     "VALIDATION": "REJECTED",
     "PASSWORD_STRENGTH": "FEEDBACK",
     "OBSERVE": "OBSERVED",
@@ -250,13 +254,17 @@ def read_password_strength(driver):
     return lines[-1] if lines else ""
 
 
-def new_test_email():
-    return f"ktpm-si001-{uuid4().hex[:12]}@example.com"
+def new_test_email(case_id):
+    unique_id = uuid4().hex[:12]
+    case_number = case_id.replace("SI-", "")
+    if case_id == "SI-037":
+        return f"ktpm+si{case_number}-{unique_id}@example.com"
+    return f"ktpm-si{case_number}-{unique_id}@example.com"
 
 
 def run_case(driver, wait, case, expected, run_at, create_account_confirmed):
     email_used = case["email"]
-    if expected["test_type"] == "CREATE_ACCOUNT":
+    if expected["test_type"] in ("CREATE_ACCOUNT", "DOUBLE_SUBMIT"):
         if not create_account_confirmed:
             return {
                 "run_at": run_at,
@@ -272,7 +280,7 @@ def run_case(driver, wait, case, expected, run_at, create_account_confirmed):
                 "result": "SKIPPED",
                 "detail": "Bạn không xác nhận tạo tài khoản; không gửi form hợp lệ.",
             }
-        email_used = new_test_email()
+        email_used = new_test_email(case["case_id"])
 
     prepare_signup_form(driver, wait, case, email_used)
     actual_strength = read_password_strength(driver)
@@ -289,6 +297,28 @@ def run_case(driver, wait, case, expected, run_at, create_account_confirmed):
         detail = (
             "Đã điền form nhưng không gửi để tránh tạo tài khoản ngoài ý muốn. "
             f"Nhãn độ mạnh: {actual_strength or '(trống)'}."
+        )
+    elif test_type == "DOUBLE_SUBMIT":
+        submit = wait.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//button[normalize-space()='Create account']")
+            )
+        )
+        driver.execute_script(
+            "arguments[0].click(); arguments[0].click();", submit
+        )
+        try:
+            WebDriverWait(driver, 5).until(
+                lambda current_driver: is_signed_in(current_driver)
+                or bool(visible_feedback(current_driver))
+            )
+        except TimeoutException:
+            pass
+        actual_status = "OBSERVED"
+        result = "OBSERVED"
+        detail = (
+            "Đã phát hai sự kiện click liên tiếp. Giao diện không đủ để xác minh "
+            "số tài khoản được lưu ở backend; cần kiểm tra dữ liệu tài khoản."
         )
     else:
         main_before_submit = driver.find_element(By.TAG_NAME, "main").text
@@ -341,8 +371,9 @@ def run_case(driver, wait, case, expected, run_at, create_account_confirmed):
 
 def confirm_account_creation():
     print(
-        "SI-001 sẽ gửi form hợp lệ và có thể tạo một tài khoản mới trên "
-        "practiceqaautomation.com. Email kiểm thử sẽ dùng miền example.com."
+        "SI-001, SI-035, SI-037 và SI-042 có thể gửi form hợp lệ và tạo "
+        "tài khoản trên practiceqaautomation.com. Email kiểm thử dùng miền "
+        "example.com; SI-042 phát hai sự kiện click liên tiếp."
     )
     try:
         answer = input("Tiếp tục tạo tài khoản kiểm thử? [y/N]: ")
